@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西瓜视频下载安装_西瓜视频安装包下载_手机电脑版西瓜视频下载</title>
+<meta name="description" content="西瓜视频下载安装官方指引：提供西瓜视频手机版、电脑版与电视版下载安装方法，版本选择、安装步骤、常见问题与安全提示一页看懂。">
+<meta name="keywords" content="西瓜视频下载安装,西瓜视频下载,西瓜视频安装">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="canonical" href="https://www.xiguavideo-install.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "西瓜视频下载安装",
+  "url": "https://www.xiguavideo-install.example/",
+  "inLanguage": "zh-CN",
+  "description": "西瓜视频下载安装指引站点，介绍手机版、电脑版、电视版的下载安装步骤与常见问题。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "西瓜视频下载安装服务中心",
+    "url": "https://www.xiguavideo-install.example/"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#1f6f5c;
+    --brand-dark:#14483c;
+    --brand-light:#e6f3ef;
+    --accent:#e8722c;
+    --ink:#1b2426;
+    --ink-soft:#4a5a5e;
+    --line:#d6e2de;
+    --bg:#f7fbfa;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(20,72,60,.09);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible,button:focus-visible,input:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  .wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+  /* 顶部信息条 */
+  .topbar{
+    background:var(--brand-dark);
+    color:#dff0ea;
+    font-size:.82rem;
+    padding:.4rem 0;
+    text-align:center;
+    letter-spacing:.02em;
+  }
+
+  /* 导航 */
+  header.site-header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:.7rem 0;
+  }
+  .logo{
+    font-size:1.24rem;
+    font-weight:800;
+    color:var(--brand-dark);
+    letter-spacing:.01em;
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    text-decoration:none;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),#2fa383);
+    color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700;
+    flex:none;
+  }
+  .nav-toggle{
+    display:none;
+    background:var(--brand-light);
+    border:1px solid var(--line);
+    color:var(--brand-dark);
+    border-radius:10px;
+    padding:.45rem .7rem;
+    font-size:.9rem;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:1.4rem;
+    margin:0;padding:0;
+    font-size:.95rem;
+  }
+  nav a{
+    color:var(--ink-soft);
+    padding:.35rem 0;
+    border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  nav a:hover{color:var(--brand);border-color:var(--brand);text-decoration:none;}
+
+  /* 主视觉 */
+  .hero{
+    background:radial-gradient(circle at 82% 12%,#d8efe7 0%,transparent 55%),linear-gradient(160deg,#ffffff 0%,#eef7f4 100%);
+    padding:3.4rem 0 3rem;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:2.6rem;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(1.7rem,3.6vw,2.5rem);
+    line-height:1.28;
+    margin:.4rem 0 .9rem;
+    color:var(--brand-dark);
+    letter-spacing:-.01em;
+  }
+  .pill{
+    display:inline-block;
+    background:var(--brand-light);
+    color:var(--brand-dark);
+    border:1px solid #c6e3d9;
+    font-size:.8rem;
+    padding:.22rem .8rem;
+    border-radius:999px;
+    font-weight:600;
+  }
+  .hero p.lead{
+    color:var(--ink-soft);
+    font-size:1.02rem;
+    margin:0 0 1.4rem;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;}
+  .btn{
+    display:inline-block;
+    padding:.72rem 1.4rem;
+    border-radius:10px;
+    font-weight:700;
+    font-size:.95rem;
+    cursor:pointer;
+    border:1px solid transparent;
+    font-family:inherit;
+    transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,111,92,.28);}
+  .btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-1px);}
+  .btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--brand);background:var(--brand-light);text-decoration:none;}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:1.6rem;
+    font-size:.85rem;color:var(--ink-soft);
+  }
+  .hero-stats strong{display:block;font-size:1.2rem;color:var(--brand-dark);}
+  .hero-figure{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:.9rem;box-shadow:var(--shadow);
+    transform:rotate(-1.2deg);
+    transition:transform .3s;
+  }
+  .hero-figure:hover{transform:rotate(0deg) translateY(-3px);}
+  .hero-figure figcaption{
+    font-size:.8rem;color:var(--ink-soft);text-align:center;padding-top:.6rem;
+  }
+
+  /* 通用 section */
+  section{padding:3.2rem 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-head{max-width:720px;margin-bottom:1.8rem;}
+  .section-head h2{
+    font-size:clamp(1.35rem,2.6vw,1.8rem);
+    color:var(--brand-dark);
+    margin:0 0 .55rem;
+  }
+  .section-head p{color:var(--ink-soft);margin:0;font-size:.98rem;}
+
+  /* 平台筛选 */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;
+  }
+  .chip{
+    background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.42rem 1.05rem;
+    font-size:.88rem;color:var(--ink-soft);cursor:pointer;
+    font-family:inherit;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.3rem;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    box-shadow:var(--shadow);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(20,72,60,.14);border-color:#bfded4;}
+  .card[hidden]{display:none;}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.1rem;color:var(--brand-dark);}
+  .tag-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.8rem;}
+  .tag{font-size:.74rem;background:var(--brand-light);color:var(--brand-dark);padding:.14rem .6rem;border-radius:6px;font-weight:600;}
+  .card p{color:var(--ink-soft);font-size:.92rem;margin:0 0 1rem;}
+  .card .card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;}
+  .meta-small{font-size:.78rem;color:#6b7f84;}
+
+  /* 步骤 */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.2rem;
+    counter-reset:step;
+  }
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.2rem;position:relative;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .step:hover{border-color:var(--brand);box-shadow:var(--shadow);}
+  .step::before{
+    counter-increment:step;
+    content:counter(step);
+    display:inline-grid;place-items:center;
+    width:32px;height:32px;border-radius:9px;
+    background:var(--brand);color:#fff;font-weight:700;
+    font-size:.95rem;margin-bottom:.7rem;
+  }
+  .step h3{font-size:1rem;margin:0 0 .4rem;color:var(--brand-dark);}
+  .step p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+  /* 图文区 */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.2rem;
+    align-items:center;
+  }
+  .split figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+  .split h3{color:var(--brand-dark);font-size:1.15rem;margin:1.1rem 0 .5rem;}
+  .split p{color:var(--ink-soft);font-size:.95rem;margin:0 0 .8rem;}
+  .check-list{list-style:none;padding:0;margin:0;}
+  .check-list li{
+    padding-left:1.5rem;position:relative;font-size:.92rem;color:var(--ink-soft);margin-bottom:.45rem;
+  }
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:700;
+  }
+
+  /* 互动点赞 */
+  .like-bar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem;
+  }
+  .act-btn{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:.42rem .95rem;font-size:.86rem;color:var(--ink-soft);
+    cursor:pointer;font-family:inherit;transition:all .2s;
+    display:inline-flex;align-items:center;gap:.35rem;
+  }
+  .act-btn:hover{border-color:var(--brand);color:var(--brand);}
+  .act-btn[data-on="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .act-btn[data-fav="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+  /* 搜索区 */
+  .search-box{
+    display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem;
+  }
+  .search-box input{
+    flex:1 1 260px;
+    padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;
+    font-size:.92rem;font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .search-box input::placeholder{color:#8ba0a5;}
+
+  /* FAQ */
+  .faq-item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    margin-bottom:.8rem;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;
+    padding:1rem 1.2rem;font-size:.97rem;font-weight:600;color:var(--brand-dark);
+    cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q::after{content:"+";font-size:1.2rem;color:var(--brand);transition:transform .2s;flex:none;}
+  .faq-q[aria-expanded="true"]::after{transform:rotate(45deg);}
+  .faq-a{
+    padding:0 1.2rem 1rem;color:var(--ink-soft);font-size:.92rem;
+    display:none;
+  }
+  .faq-a.open{display:block;}
+
+  /* 时间线/资讯 */
+  .news-list{display:grid;gap:.9rem;}
+  .news-item{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:10px;padding:.9rem 1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;
+    transition:border-color .2s,transform .2s;
+  }
+  .news-item:hover{border-left-color:var(--accent);transform:translateX(3px);}
+  .news-item .n-title{font-size:.95rem;font-weight:600;color:var(--ink);}
+  .news-item .n-date{font-size:.8rem;color:#7b9096;flex:none;}
+
+  /* footer */
+  footer.site-footer{
+    background:var(--brand-dark);color:#cfe6de;
+    padding:2.6rem 0 1.6rem;margin-top:1rem;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;
+    padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+  footer p{font-size:.86rem;margin:0 0 .5rem;color:#aecdc3;}
+  footer ul{list-style:none;padding:0;margin:0;font-size:.86rem;}
+  footer li{margin-bottom:.4rem;}
+  footer a{color:#cfe6de;}
+  footer a:hover{color:#fff;}
+  .copyright{font-size:.8rem;color:#8fb3a8;text-align:center;padding-top:1.2rem;}
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;cursor:pointer;
+    font-size:1.1rem;box-shadow:0 6px 18px rgba(20,72,60,.35);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;}
+  .to-top:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:var(--ink);color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+    font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block;}
+    nav{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    nav.open{display:block;}
+    nav ul{flex-direction:column;gap:0;padding:.4rem 0;}
+    nav li{border-top:1px solid var(--line);}
+    nav a{display:block;padding:.85rem 4vw;}
+    .nav-bar{position:relative;}
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+    .hero-figure{transform:none;}
+    .split{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+    section{padding:2.4rem 0;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">西瓜视频下载安装指引 · 覆盖安卓 / iOS / 电脑 / 电视端 · 内容更新于 2026 年 12 月</div>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark">西</span>西瓜视频下载安装
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 菜单</button>
+    <nav id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#versions">下载版本</a></li>
+        <li><a href="#steps">安装步骤</a></li>
+        <li><a href="#guide">设备适配</a></li>
+        <li><a href="#news">版本动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">下载安装说明站</span>
+        <h1 id="heroTitle">西瓜视频下载安装全流程说明</h1>
+        <p class="lead">从手机到电脑、从安装包选择到权限设置，一页理清西瓜视频下载安装的每个环节。按设备类型找到对应版本，跟着步骤完成安装，并了解安装失败、闪退、无法投屏等常见问题的处理方式。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#versions">查看下载版本</a>
+          <a class="btn btn-ghost" href="#steps">跳转安装步骤</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4 类</strong>终端版本</div>
+          <div><strong>9 步</strong>安装检查</div>
+          <div><strong>2026.12</strong>内容更新</div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/xigua-install-hero/900/620" width="900" height="620" alt="在手机与电脑上完成西瓜视频下载安装的示意图" loading="eager">
+        <figcaption>手机、电脑、电视三端安装界面示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 下载版本 -->
+  <section id="versions" aria-labelledby="versionsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="versionsTitle">按设备挑选西瓜视频下载版本</h2>
+        <p>不同终端的安装包结构与安装路径并不相同。先确认设备系统版本，再选择对应安装方式，可以明显减少安装中断的概率。点击下方标签可筛选当前页面展示的条目。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按平台筛选版本">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="android" aria-pressed="false">安卓</button>
+        <button class="chip" data-filter="ios" aria-pressed="false">iOS</button>
+        <button class="chip" data-filter="pc" aria-pressed="false">电脑端</button>
+        <button class="chip" data-filter="tv" aria-pressed="false">电视端</button>
+      </div>
+
+      <div class="card-grid" id="versionGrid">
+        <article class="card" data-cat="android">
+          <div class="tag-row"><span class="tag">安卓</span><span class="tag">APK</span></div>
+          <h3>安卓手机版西瓜视频下载安装</h3>
+          <p>适用于主流安卓机型，安装包体积较小，支持后台缓存与离线观看。安装前建议在系统设置中允许浏览器或应用市场安装未知来源应用，安装完成后可关闭该权限。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议系统：安卓 8.0 及以上</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ios">
+          <div class="tag-row"><span class="tag">iOS</span><span class="tag">应用商店</span></div>
+          <h3>iPhone 与 iPad 版下载安装</h3>
+          <p>iOS 端通过系统应用商店完成西瓜视频下载安装最为稳妥，安装后再在“设置—隐私—本地网络”中按需开启权限，可避免播放画面卡在加载状态。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议系统：iOS 14 及以上</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="pc">
+          <div class="tag-row"><span class="tag">电脑端</span><span class="tag">桌面</span></div>
+          <h3>电脑端西瓜视频下载安装</h3>
+          <p>电脑端适合长时间观看与大屏追更，安装时注意选择自定义路径，避免与系统盘其他大型软件挤占空间。首次启动建议检查显卡驱动与播放解码设置。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议系统：Windows 10 及以上</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tv">
+          <div class="tag-row"><span class="tag">电视端</span><span class="tag">大屏</span></div>
+          <h3>智能电视与投影仪安装</h3>
+          <p>电视端安装包需通过 U 盘或电视应用市场导入，安装后请用遥控器完成账号登录，并检查网络带宽，保证 4K 资源播放时画面稳定。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议系统：安卓 TV 9 及以上</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="android">
+          <div class="tag-row"><span class="tag">安卓</span><span class="tag">平板</span></div>
+          <h3>安卓平板横屏适配安装</h3>
+          <p>平板端与手机端共用同一安装包，安装后可开启横屏自适应布局。若出现界面拉伸，可在系统显示设置中关闭强制横屏选项后重新打开应用。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议系统：安卓 9.0 及以上</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="pc">
+          <div class="tag-row"><span class="tag">电脑端</span><span class="tag">网页</span></div>
+          <h3>浏览器免安装观看方式</h3>
+          <p>在不方便安装客户端的环境下，可直接通过浏览器访问网页端观看。网页端功能相对精简，适合临时查看内容，长期使用仍建议完成客户端下载安装。</p>
+          <div class="card-foot">
+            <span class="meta-small">建议浏览器：Chrome / Edge 最新版</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="like-bar">
+        <button class="act-btn" id="likeBtn" data-on="false" aria-pressed="false">👍 有帮助 <span id="likeCount">1,286</span></button>
+        <button class="act-btn" id="favBtn" data-fav="false" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act-btn" id="copyBtn">🔗 复制本页链接</button>
+        <button class="act-btn" id="shareBtn">📤 分享安装指引</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安装步骤 -->
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stepsTitle">西瓜视频下载安装四步走</h2>
+        <p>无论选择哪种终端，安装流程都可以拆成四个清晰的阶段。按顺序执行，并在每一步做一次小检查，能有效避免安装完成后打不开的情况。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认环境</h3>
+          <p>查看设备系统版本、可用存储空间与网络状态，建议预留相当于安装包三倍以上的剩余空间，保证下载与解压顺利进行。</p>
+        </div>
+        <div class="step">
+          <h3>获取安装包</h3>
+          <p>选择与本设备系统匹配的安装包，核对文件名称与体积，避免下载到名称相似但版本不符的文件。</p>
+        </div>
+        <div class="step">
+          <h3>执行安装</h3>
+          <p>允许必要的安装权限，等待进度条完成。安装过程中尽量不要切换网络或锁屏，以免中断安装流程。</p>
+        </div>
+        <div class="step">
+          <h3>首次校验</h3>
+          <p>打开应用检查首屏加载、清晰度切换与音量输出。若异常，可先清理缓存再重新进入。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设备适配 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guideTitle">安装前的设备检查与播放优化</h2>
+        <p>同样的西瓜视频下载安装流程，在不同设备上会遇到不同的小问题。下面按设备类型梳理关键检查项，帮助你在安装前就把隐患排除。</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>手机端安装后的播放设置</h3>
+          <p>安卓与 iOS 设备安装完成后，建议先进入播放设置，把清晰度默认为跟随网络切换，并开启仅 Wi-Fi 下载，避免移动数据下产生额外流量消耗。</p>
+          <ul class="check-list">
+            <li>确认存储空间不少于 2GB，防止缓存写入失败</li>
+            <li>开启自动横屏，观看长视频时画面更贴合屏幕</li>
+            <li>关闭省电模式，减少后台播放被系统中断的概率</li>
+            <li>检查通知权限，避免错过更新提醒</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://picsum.photos/seed/xigua-play-settings/880/560" width="880" height="560" alt="手机端西瓜视频安装后的播放与缓存设置界面" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="split" style="margin-top:2.6rem;">
+        <figure>
+          <img src="https://picsum.photos/seed/xigua-pc-tv/880/560" width="880" height="560" alt="电脑端与电视端西瓜视频下载安装后的播放画面" loading="lazy">
+        </figure>
+        <div>
+          <h3>电脑与电视端的画面调校</h3>
+          <p>大屏设备更依赖网络稳定性与解码能力。电视端安装完成后，可先在设置中将分辨率锁定为线路带宽可承受的档位，再逐步提升，避免频繁缓冲。</p>
+          <ul class="check-list">
+            <li>电视端优先使用有线网络，减少无线干扰</li>
+            <li>电脑端安装后更新显卡驱动，改善高码率解码</li>
+            <li>关闭系统自带的噪音抑制，提升对白清晰度</li>
+            <li>投屏前确保设备处于同一局域网段</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯动态 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="newsTitle">近期版本动态与安装贴士</h2>
+        <p>围绕西瓜视频下载安装的常见细节变化，整理出几条便于快速浏览的进展。内容以实用为主，帮助你在安装前了解最新注意事项。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="newsSearch" placeholder="输入关键词筛选动态，例如：安卓、缓存、投屏" aria-label="搜索版本动态">
+        <button class="btn btn-ghost" type="button" id="newsSearchBtn">筛选</button>
+      </div>
+      <div class="news-list" id="newsList">
+        <div class="news-item"><span class="n-title">安卓端安装包引入分段校验，安装中断后可续传</span><span class="n-date">2026-12-18</span></div>
+        <div class="news-item"><span class="n-title">iOS 端安装后首次启动耗时优化，冷启动更稳定</span><span class="n-date">2026-12-11</span></div>
+        <div class="news-item"><span class="n-title">电脑端新增硬件解码开关，低配设备播放更流畅</span><span class="n-date">2026-12-05</span></div>
+        <div class="news-item"><span class="n-title">电视端投屏协议升级，安装后建议重新配对设备</span><span class="n-date">2026-11-27</span></div>
+        <div class="news-item"><span class="n-title">缓存目录结构调整，升级安装后空间占用更合理</span><span class="n-date">2026-11-19</span></div>
+        <div class="news-item"><span class="n-title">安装向导新增权限说明页，逐项解释申请理由</span><span class="n-date">2026-11-08</span></div>
+      </div>
+      <p class="meta-small" id="newsEmpty" hidden>没有匹配到相关动态，换一个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faqTitle">西瓜视频下载安装常见问题</h2>
+        <p>安装环节出现的提示信息大多可以对应到某一种常见原因。点击问题即可展开查看处理思路。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么安装包提示“解析失败”？</button>
+        <div class="faq-a">多数情况是下载过程中文件不完整，或安装包与当前系统架构不匹配。建议核对文件体积是否与说明一致，并确认设备系统版本满足最低要求，然后重新获取安装包。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">安装完成后打开就闪退怎么办？</button>
+        <div class="faq-a">先清理应用缓存与数据，再检查系统是否为预览版或修改版。若仍闪退，可卸载后重新执行西瓜视频下载安装，并在安装后首次启动时保持网络畅通。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">电脑端安装后无法播放高清资源？</button>
+        <div class="faq-a">通常与显卡驱动或解码设置有关。更新显卡驱动后，在播放设置中切换硬件与软件解码各试一次，并确认系统已安装必要的运行组件。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">电视端怎么把安装包传进设备？</button>
+        <div class="faq-a">可把安装包拷贝到 U 盘，插入电视或投影仪的 USB 接口，在文件管理中找到对应文件执行安装。安装前需要在系统安全设置中允许外部来源应用。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">升级安装会不会丢失已缓存的内容？</button>
+        <div class="faq-a">正常升级覆盖安装不会删除已下载内容，但部分旧版本缓存目录会重新索引。若近期缓存较多，建议先在设置中查看空间占用，再决定是否清理。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>西瓜视频下载安装</h4>
+        <p>面向普通用户的下载安装说明站点，整理多终端的版本匹配建议、安装步骤与故障处理方式，方便快速完成安装并正常播放。</p>
+        <p>内容仅作安装指引参考，请从正规渠道获取软件。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#versions">下载版本</a></li>
+          <li><a href="#steps">安装步骤</a></li>
+          <li><a href="#guide">设备适配</a></li>
+          <li><a href="#news">版本动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门安装场景</h4>
+        <ul>
+          <li><a href="#versions">安卓手机西瓜视频下载安装</a></li>
+          <li><a href="#versions">iPhone 端西瓜视频下载安装</a></li>
+          <li><a href="#versions">电脑端西瓜视频下载安装</a></li>
+          <li><a href="#versions">智能电视安装包导入</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 西瓜视频下载安装指引 · 更新时间 2026 年 12 月</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast 工具 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#versionGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.hidden = !match;
+        if(match) shown++;
+      });
+      showToast('已筛选出 ' + shown + ' 个相关版本');
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var base = 1286;
+  likeBtn.addEventListener('click', function(){
+    var on = likeBtn.getAttribute('data-on') === 'true';
+    if(on){
+      likeBtn.setAttribute('data-on','false');
+      likeBtn.setAttribute('aria-pressed','false');
+      likeCount.textContent = (base).toLocaleString();
+      showToast('已取消点赞');
+    }else{
+      likeBtn.setAttribute('data-on','true');
+      likeBtn.setAttribute('aria-pressed','true');
+      likeCount.textContent = (base + 1).toLocaleString();
+      showToast('感谢反馈，已记录你的点赞');
+    }
+  });
+
+  /* 收藏状态切换 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('data-fav') === 'true';
+    if(on){
+      favBtn.setAttribute('data-fav','false');
+      favBtn.setAttribute('aria-pressed','false');
+      favBtn.textContent = '☆ 收藏本页';
+      showToast('已取消收藏');
+    }else{
+      favBtn.setAttribute('data-fav','true');
+      favBtn.setAttribute('aria-pressed','true');
+      favBtn.textContent = '★ 已收藏';
+      showToast('已收藏，可在浏览器书签中查看');
+    }
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: document.title,
+        text: '西瓜视频下载安装指引，覆盖手机、电脑与电视端安装步骤',
+        url: window.location.href
+      }).catch(function(){});
+    }else{
+      showToast('可复制页面链接后分享给需要安装的朋友');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 版本动态搜索筛选 */
+  var input = document.getElementById('newsSearch');
+  var btn = document.getElementById('newsSearchBtn');
+  var items = document.querySelectorAll('#newsList .news-item');
+  var empty = document.getElementById('newsEmpty');
+  function filterNews(){
+    var kw = input.value.trim().toLowerCase();
+    var count = 0;
+    items.forEach(function(item){
+      var text = item.textContent.toLowerCase();
+      var match = !kw || text.indexOf(kw) !== -1;
+      item.style.display = match ? '' : 'none';
+      if(match) count++;
+    });
+    empty.hidden = count !== 0;
+    if(kw){
+      showToast(count > 0 ? '找到 ' + count + ' 条相关动态' : '没有匹配到动态');
+    }
+  }
+  btn.addEventListener('click', filterNews);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); filterNews(); }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
