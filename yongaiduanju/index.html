@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai短剧变现训练营_AI短剧实操训练营_短剧创作者变现课程</title>
+<meta name="description" content="AI短剧变现训练营聚焦AI短剧创作与变现路径，提供选题脚本、生成式视频工具实操、投放与矩阵运营的训练课程，帮助创作者从零搭建可复制的短剧变现流程。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --ink:#12161f;
+    --ink-2:#2a3244;
+    --muted:#5b6577;
+    --line:#dfe3ec;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --primary:#2f5bff;
+    --primary-dark:#1c3fd1;
+    --accent:#ff7a45;
+    --accent-soft:#fff1e9;
+    --ok:#0f9d6e;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(22,34,70,.08);
+    --shadow-hover:0 18px 44px rgba(22,34,70,.16);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,Segoe UI,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(100% - 2.5rem,var(--maxw));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.7rem 1.1rem;border-radius:0 0 10px 0;z-index:999}
+  .skip:focus{left:0}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;min-height:68px}
+  .logo{
+    font-weight:800;font-size:1.06rem;letter-spacing:.2px;
+    display:flex;align-items:center;gap:.55rem;flex-shrink:0;
+  }
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 34px;
+    background:linear-gradient(135deg,var(--primary),#7a5cff);
+    display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.5rem .8rem;border-radius:9px;
+    font-size:.94rem;color:var(--ink-2);transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:#eef2ff;color:var(--primary-dark)}
+  .nav-cta{
+    background:var(--primary);color:#fff;padding:.55rem 1.1rem;border-radius:10px;
+    font-size:.92rem;font-weight:600;transition:background .2s,transform .2s;white-space:nowrap;
+  }
+  .nav-cta:hover,.nav-cta:focus-visible{background:var(--primary-dark);transform:translateY(-1px)}
+  .burger{
+    display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);
+    background:#fff;border-radius:11px;position:relative;
+  }
+  .burger span{position:absolute;left:12px;width:20px;height:2px;background:var(--ink);transition:.25s;border-radius:2px}
+  .burger span:nth-child(1){top:15px}
+  .burger span:nth-child(2){top:21px}
+  .burger span:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1000px 460px at 88% -10%,#dbe4ff 0%,transparent 62%),
+      radial-gradient(700px 420px at 4% 110%,#ffe2d3 0%,transparent 60%),
+      linear-gradient(180deg,#ffffff,#f5f7fb);
+    padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.2rem,5vw,3.6rem);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-size:.82rem;font-weight:600;color:var(--primary-dark);
+    background:#e9eeff;border-radius:999px;padding:.36rem .85rem;
+  }
+  h1{
+    font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.28;margin:.9rem 0 .9rem;
+    letter-spacing:-.4px;
+  }
+  h1 em{font-style:normal;color:var(--primary);position:relative}
+  .hero p.lead{font-size:clamp(1rem,1.5vw,1.08rem);color:var(--muted);margin:0 0 1.6rem;max-width:38em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.6rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.78rem 1.5rem;border-radius:12px;font-weight:600;font-size:.96rem;
+    border:1px solid transparent;transition:background .2s,transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(47,91,255,.28)}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--primary);color:var(--primary-dark)}
+  .stats{display:flex;flex-wrap:wrap;gap:1.6rem;list-style:none;margin:0;padding:0}
+  .stats li strong{display:block;font-size:1.42rem;color:var(--primary-dark);line-height:1.2}
+  .stats li span{font-size:.84rem;color:var(--muted)}
+  .hero-media{position:relative}
+  .hero-media img{
+    border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;
+  }
+  .float-card{
+    position:absolute;left:-1.2rem;bottom:1.4rem;background:#fff;border-radius:14px;
+    padding:.85rem 1.05rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;
+    max-width:78%;
+  }
+  .float-card .dot{
+    width:38px;height:38px;border-radius:11px;background:var(--accent-soft);
+    color:var(--accent);display:grid;place-items:center;font-weight:800;flex:0 0 38px;
+  }
+  .float-card strong{font-size:.9rem;display:block;line-height:1.35}
+  .float-card span{font-size:.78rem;color:var(--muted)}
+
+  /* section base */
+  section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+  .sec-head{max-width:46rem;margin-bottom:2rem}
+  .sec-tag{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--primary);text-transform:uppercase}
+  h2{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.35;margin:.5rem 0 .7rem;letter-spacing:-.2px}
+  h3{font-size:1.08rem;margin:0 0 .35rem}
+  .sec-head p{color:var(--muted);margin:0}
+
+  /* value cards */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9d4ff}
+  .card .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:#eef2ff;color:var(--primary-dark);font-weight:800;font-size:.9rem;margin-bottom:.9rem;
+  }
+  .card p{color:var(--muted);margin:0;font-size:.94rem}
+
+  /* module tabs / filter */
+  .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);
+    padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+    transition:all .2s;
+  }
+  .chip:hover,.chip:focus-visible{border-color:var(--primary);color:var(--primary-dark)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(47,91,255,.24)}
+  .search-row{display:flex;gap:.6rem;margin-bottom:1.1rem;flex-wrap:wrap}
+  .search-row input{
+    flex:1 1 240px;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);
+    background:#fff;font-size:.94rem;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+  }
+  .search-row input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(47,91,255,.14)}
+  .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+  .module{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.35rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;
+    transition:transform .25s,box-shadow .25s;position:relative;
+  }
+  .module:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .module .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.1rem}
+  .tag{font-size:.74rem;font-weight:700;padding:.18rem .6rem;border-radius:6px;background:#eef2ff;color:var(--primary-dark)}
+  .tag.hot{background:var(--accent-soft);color:#c2410c}
+  .module p{color:var(--muted);font-size:.93rem;margin:0}
+  .module .foot{display:flex;align-items:center;gap:.9rem;margin-top:.6rem;border-top:1px dashed var(--line);padding-top:.75rem}
+  .mini-btn{
+    background:transparent;border:1px solid var(--line);border-radius:9px;padding:.34rem .7rem;
+    font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:.35rem;
+    transition:all .2s;
+  }
+  .mini-btn:hover,.mini-btn:focus-visible{border-color:var(--primary);color:var(--primary-dark)}
+  .mini-btn.liked{background:#fff0ee;border-color:#ffb4a2;color:#c2410c}
+  .mini-btn.saved{background:#e9fbf3;border-color:#8fd9bd;color:var(--ok)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* roadmap */
+  .roadmap{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .roadmap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .step{padding:1.7rem 1.4rem;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:none}
+  .step .num{
+    font-size:2rem;font-weight:800;color:#e3e9ff;line-height:1;margin-bottom:.5rem;
+    -webkit-text-stroke:1px #b9c7ff;
+  }
+  .step h3{font-size:1rem}
+  .step p{font-size:.9rem;color:var(--muted);margin:.4rem 0 0}
+
+  /* mentor */
+  .mentor-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center}
+  .mentor-grid img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:1/1;object-fit:cover}
+  .mentor-list{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:.7rem}
+  .mentor-list li{display:flex;gap:.7rem;font-size:.95rem;color:var(--ink-2)}
+  .mentor-list li::before{
+    content:"";width:9px;height:9px;border-radius:50%;background:var(--primary);margin-top:.62rem;flex:0 0 9px;
+  }
+  .quote{
+    border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:.9rem 1.1rem;border-radius:0 12px 12px 0;font-size:.93rem;color:#8a3c12;
+  }
+
+  /* faq */
+  .faq{display:grid;gap:.7rem}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  details[open]{border-color:#c9d4ff;box-shadow:var(--shadow)}
+  summary{
+    cursor:pointer;font-weight:600;font-size:.98rem;list-style:none;display:flex;
+    align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";font-size:1.15rem;color:var(--primary);font-weight:700;
+    transition:transform .2s;flex:0 0 auto;
+  }
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:.7rem 0 0;color:var(--muted);font-size:.93rem}
+
+  /* join */
+  .join{
+    background:linear-gradient(135deg,#1b2440,#2f3f74 60%,#3f52a8);
+    color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center;
+  }
+  .join h2{color:#fff;margin-top:.3rem}
+  .join p{color:#cfd8f5;margin:.6rem 0 1.3rem;font-size:.96rem}
+  .join .btn-primary{background:var(--accent);box-shadow:0 12px 26px rgba(255,122,69,.35)}
+  .join .btn-primary:hover,.join .btn-primary:focus-visible{background:#f2652a}
+  .join .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+  .join .btn-ghost:hover,.join .btn-ghost:focus-visible{background:rgba(255,255,255,.2);border-color:#fff;color:#fff}
+  .join-panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:1.3rem}
+  .join-panel h3{font-size:1rem;color:#fff}
+  .join-panel ul{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.6rem;font-size:.9rem;color:#dbe3fb}
+  .join-panel li{display:flex;gap:.6rem}
+  .join-panel li b{color:var(--accent)}
+
+  /* footer */
+  footer.site{background:#101728;color:#aab5cc;padding:2.6rem 0 1.6rem;margin-top:clamp(2rem,5vw,3.4rem)}
+  footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem}
+  footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+  footer p{font-size:.88rem;margin:0 0 .6rem}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.88rem}
+  footer a:hover,footer a:focus-visible{color:#fff;text-decoration:underline}
+  .copy{border-top:1px solid #1e2942;margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:#12161f;color:#fff;padding:.7rem 1.15rem;border-radius:11px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  #topBtn{
+    position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+    background:var(--primary);color:#fff;border:none;display:grid;place-items:center;
+    box-shadow:0 10px 24px rgba(47,91,255,.35);opacity:0;pointer-events:none;transition:.3s;z-index:150;
+  }
+  #topBtn.show{opacity:1;pointer-events:auto}
+  #topBtn:hover{background:var(--primary-dark)}
+
+  :focus-visible{outline:3px solid rgba(47,91,255,.5);outline-offset:3px}
+
+  /* media queries */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-media{order:-1}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .step:nth-child(2){border-right:none}
+    .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+    .mentor-grid{grid-template-columns:1fr}
+    .join{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .wrap{width:min(100% - 1.6rem,var(--maxw))}
+    .burger{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:68px;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);display:none;padding:.6rem 1.2rem 1.1rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{padding:.7rem .6rem}
+    .nav-cta{display:none}
+    .nav-cta.mobile{display:block;text-align:center;width:100%;margin-top:.6rem}
+    .cards,.modules,.roadmap-grid{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:none}
+    .stats{gap:1.1rem}
+    .float-card{position:static;margin-top:.9rem;max-width:100%}
+    footer .cols{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#main" aria-label="ai短剧变现训练营 首页">
+      <span class="mark">AI</span>
+      <span>ai短剧变现训练营</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navMain">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="navMain" aria-label="主导航">
+      <ul>
+        <li><a href="#advantage">训练营优势</a></li>
+        <li><a href="#modules">课程模块</a></li>
+        <li><a href="#roadmap">学习路线</a></li>
+        <li><a href="#mentor">导师阵容</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+      <a class="nav-cta mobile" href="#join">预约体验名额</a>
+    </nav>
+    <a class="nav-cta" href="#join">预约体验名额</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">AI短剧变现训练营 · 2026年冬季班</span>
+        <h1 id="heroTitle">用<em>AI短剧</em>跑通从脚本到收款的全流程，把内容能力变成收入能力</h1>
+        <p class="lead">
+          ai短剧变现训练营围绕选题脚本、生成式视频工具、竖屏剪辑、投放分发与矩阵运营五个环节展开系统训练。课程以可交付的作品集为导向，每位学员在营期内完成三条可上线的短剧片段，并在导师指导下完成一次真实的分发数据复盘，让变现路径不再停留在想象里。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">预约体验名额</a>
+          <a class="btn btn-ghost" href="#modules">查看课程模块</a>
+        </div>
+        <ul class="stats">
+          <li><strong>5 大</strong><span>核心能力模块</span></li>
+          <li><strong>3 条</strong><span>营期实操作品</span></li>
+          <li><strong>48 课时</strong><span>直播加录播</span></li>
+          <li><strong>1 对 1</strong><span>脚本逐条批改</span></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=70"
+             alt="创作者在电脑前制作AI短剧分镜与字幕的作业场景" loading="eager" width="1000" height="750">
+        <div class="float-card">
+          <span class="dot">↑</span>
+          <div>
+            <strong>单集完播率提升 27%</strong>
+            <span>来自上期学员第 4 周复盘数据</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGE -->
+  <section id="advantage" aria-labelledby="advTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Why us</span>
+        <h2 id="advTitle">训练营为什么强调「变现」而不是「会做」</h2>
+        <p>会生成画面只是起点。ai短剧变现训练营把商业逻辑前置到课程第一天，让每一次练习都指向真实的分发与结算环节。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico">01</div>
+          <h3>选题先于工具</h3>
+          <p>开营第一周不谈软件，只做题材盘点与人群拆解。学员从观众停留动机倒推剧情钩子，再决定角色设定与镜头风格，避免把时间消耗在无效的炫技生成上。</p>
+        </article>
+        <article class="card">
+          <div class="ico">02</div>
+          <h3>脚本逐条批改</h3>
+          <p>每份短剧脚本都经过结构化点评，覆盖前 5 秒留存、冲突设计、情绪转折与结尾引导四个关键位。导师给出可执行的修改意见，而不是笼统的鼓励。</p>
+        </article>
+        <article class="card">
+          <div class="ico">03</div>
+          <h3>工具组合而非单一依赖</h3>
+          <p>课程不绑定某一家平台。学员会对比多款生成与剪辑工具的稳定性、成本与授权范围，形成自己的低预算工作流，换工具时不必从头再来。</p>
+        </article>
+        <article class="card">
+          <div class="ico">04</div>
+          <h3>数据复盘闭环</h3>
+          <p>发布后如何读数据、如何判断是剧本问题还是封面问题，是很多创作者的盲区。营期内会带着学员完成一次完整的投放复盘，把结论沉淀为下一轮创作策略。</p>
+        </article>
+        <article class="card">
+          <div class="ico">05</div>
+          <h3>合规与授权意识</h3>
+          <p>AI短剧涉及素材授权、人物形象使用与广告标注等问题。课程设有专门的合规讲解环节，帮助学员在接单和承接商单之前处理好风险边界。</p>
+        </article>
+        <article class="card">
+          <div class="ico">06</div>
+          <h3>同行社群长期陪伴</h3>
+          <p>结营之后仍可留在校友社群，持续参与月度选题会与作品互评。创作者最大的障碍是独自坚持，稳定的同行反馈往往比新工具更有价值。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section id="modules" aria-labelledby="modTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Curriculum</span>
+        <h2 id="modTitle">六大课程模块，覆盖创作到结算的完整链路</h2>
+        <p>点击标签筛选方向，或直接输入关键词检索模块内容；课程资料会随直播场次持续补充。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="modSearch" class="skip">搜索课程模块</label>
+        <input id="modSearch" type="search" placeholder="输入关键词筛选，例如：脚本、投放、配音" autocomplete="off">
+      </div>
+
+      <div class="filters" role="group" aria-label="按方向筛选课程模块">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="creative">创意脚本</button>
+        <button class="chip" data-filter="production">生成与剪辑</button>
+        <button class="chip" data-filter="growth">分发与运营</button>
+        <button class="chip" data-filter="business">商业与合规</button>
+      </div>
+
+      <div class="modules" id="moduleList">
+        <article class="module" data-cat="creative" data-keywords="选题 脚本 钩子 人群">
+          <div class="meta"><span class="tag">创意脚本</span><span class="tag hot">高需求</span></div>
+          <h3>短剧选题与钩子设计</h3>
+          <p>拆解爆款题材的共性结构，练习在三句话内抛出冲突，完成一个可拍摄的分集大纲。重点解决「开头留不住人」这一高频问题。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="128"><span aria-hidden="true">♥</span> 点赞 <b>128</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+
+        <article class="module" data-cat="creative" data-keywords="分镜 台词 角色 设定">
+          <div class="meta"><span class="tag">创意脚本</span></div>
+          <h3>分镜脚本与角色设定</h3>
+          <p>把文字大纲翻译成可执行的镜头清单，明确景别、台词、情绪与转场方式，让后续的生成环节减少返工。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="96"><span aria-hidden="true">♥</span> 点赞 <b>96</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+
+        <article class="module" data-cat="production" data-keywords="生成 视频 工具 提示词">
+          <div class="meta"><span class="tag">生成与剪辑</span></div>
+          <h3>生成式视频工具实操</h3>
+          <p>对比主流视频生成工具的出片稳定性与成本结构，练习提示词的分层写法，掌握人物一致性与场景延展的技巧。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="154"><span aria-hidden="true">♥</span> 点赞 <b>154</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+
+        <article class="module" data-cat="production" data-keywords="剪辑 配音 字幕 节奏">
+          <div class="meta"><span class="tag">生成与剪辑</span><span class="tag hot">实战</span></div>
+          <h3>竖屏剪辑、配音与字幕</h3>
+          <p>围绕竖屏观看习惯调整节奏，处理音画同步、字幕层级与背景音乐情绪，让成片在前三秒形成明确的视觉记忆点。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="117"><span aria-hidden="true">♥</span> 点赞 <b>117</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+
+        <article class="module" data-cat="growth" data-keywords="投放 分发 矩阵 数据 复盘">
+          <div class="meta"><span class="tag">分发与运营</span></div>
+          <h3>多平台分发与矩阵运营</h3>
+          <p>理解不同平台的内容偏好与冷启动机制，建立一套可复用的账号矩阵排期表，并用数据判断内容是否应该继续加投。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="103"><span aria-hidden="true">♥</span> 点赞 <b>103</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+
+        <article class="module" data-cat="business" data-keywords="接单 商单 报价 合规 授权">
+          <div class="meta"><span class="tag">商业与合规</span></div>
+          <h3>接单报价、版权与合规</h3>
+          <p>梳理短剧商单的合作流程与报价思路，讲解素材授权范围、广告标识与肖像使用边界，帮助学员安全承接第一条商单。</p>
+          <div class="foot">
+            <button class="mini-btn like" data-like="88"><span aria-hidden="true">♥</span> 点赞 <b>88</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">★</span> 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" aria-labelledby="roadTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Roadmap</span>
+        <h2 id="roadTitle">四周学习路线：每周都有明确的交付物</h2>
+        <p>ai短剧变现训练营以周为单位推进，避免「听了就忘」。每个阶段都要求提交一件看得见的成果。</p>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-grid">
+          <div class="step">
+            <div class="num">01</div>
+            <h3>第一周 · 定位与选题</h3>
+            <p>确定账号赛道与目标观众，完成三份选题卡片，并提交第一版分集大纲。</p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h3>第二周 · 脚本与分镜</h3>
+            <p>把大纲打磨成可执行的分镜脚本，接受导师逐条批改并输出第二版。</p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h3>第三周 · 生成与成片</h3>
+            <p>使用生成工具完成画面与配音，剪辑出第一条完整竖屏短剧片段。</p>
+          </div>
+          <div class="step">
+            <div class="num">04</div>
+            <h3>第四周 · 分发与复盘</h3>
+            <p>完成多平台发布与数据记录，参与集体复盘会，产出个人变现计划书。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENTOR -->
+  <section id="mentor" aria-labelledby="menTitle">
+    <div class="wrap mentor-grid">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=70"
+           alt="训练营主讲导师在工作台前讲解短剧分镜脚本的课堂现场" loading="lazy" width="900" height="900">
+      <div>
+        <span class="sec-tag">Mentors</span>
+        <h2 id="menTitle">导师团队：讲得清，也交得出作品</h2>
+        <p style="color:var(--muted)">训练营由内容制作与增长运营两端的从业者共同带班，确保课程既讲创作方法，也讲商业结果。</p>
+        <ul class="mentor-list">
+          <li>主讲内容制作，长期参与竖屏短剧的剧本与分镜工作，擅长把抽象创意拆成可执行的镜头语言。</li>
+          <li>负责增长与投放板块，关注冷启动数据与内容迭代节奏，主张用少量有效指标指导创作。</li>
+          <li>助教团队均从往期训练营中选拔，负责作业批改与作品互评，保证每位学员的反馈不落空。</li>
+          <li>开营期间每周安排一次集体答疑，针对进度落后的学员提供加练任务与一对一沟通。</li>
+        </ul>
+        <p class="quote">
+          「在 ai短剧变现训练营里，我们更关心你能不能独立跑完一次完整的发布与复盘，而不是能不能做出一段好看的空镜。」
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">报名前最常被问到的几个问题</h2>
+        <p>如果你还有其他疑问，可以在预约体验名额时一并留言，助教会按顺序回复。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>完全没有剪辑或拍摄基础，能跟上课程吗？</summary>
+          <p>可以。ai短剧变现训练营按「选题—脚本—生成—剪辑—分发」的顺序推进，前两周不要求成品画面，零基础学员可以先在脚本环节建立自信，再逐步进入工具实操。</p>
+        </details>
+        <details>
+          <summary>需要提前准备哪些设备和软件？</summary>
+          <p>一台能流畅运行浏览器与剪辑软件的电脑即可，手机作为辅助拍摄与查看成片。课程会给出工具清单与免费替代方案，不要求购买特定付费软件。</p>
+        </details>
+        <details>
+          <summary>营期结束后还能继续学习吗？</summary>
+          <p>可以。课程录播长期保留，结营后学员仍可参与校友社群的月度选题会与作品互评，新的直播场次也会同步开放给往期学员。</p>
+        </details>
+        <details>
+          <summary>训练营的价值主要体现在哪里？</summary>
+          <p>在于把分散的工具知识组织成稳定的工作流，并用作业、批改与复盘把流程真正跑顺。多数创作者的问题不是不会工具，而是缺少一套能持续产出的方法与同伴反馈。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <span class="sec-tag" style="color:#9fb0ff">Join us</span>
+          <h2 id="joinTitle">预约 ai短剧变现训练营 2026 冬季班体验名额</h2>
+          <p>填写信息后，助教会发送一份课程大纲与往期学员作品案例，帮助你判断这条路径是否适合自己。体验名额每期限量，按预约先后安排。</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="#faq">了解报名说明</a>
+            <button class="btn btn-ghost" id="shareBtn" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <aside class="join-panel">
+          <h3>营期安排概览</h3>
+          <ul>
+            <li><b>周期</b><span>四周集中训练，结营后长期社群陪伴</span></li>
+            <li><b>形式</b><span>直播讲授 + 录播回看 + 作业批改</span></li>
+            <li><b>交付</b><span>三条短剧片段与一份个人变现计划</span></li>
+            <li><b>名额</b><span>小班制，控制批改与答疑的密度</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>ai短剧变现训练营</h4>
+        <p>面向内容创作者的AI短剧系统训练项目，围绕脚本、生成、剪辑与分发四个环节，帮助你把创作能力沉淀为可持续的变现方法。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#advantage">训练营优势</a></li>
+          <li><a href="#modules">课程模块</a></li>
+          <li><a href="#roadmap">学习路线</a></li>
+          <li><a href="#mentor">导师阵容</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与说明</h4>
+        <ul>
+          <li><a href="#join">预约体验名额</a></li>
+          <li><a href="#faq">报名流程问答</a></li>
+          <li>课程咨询时间：工作日 10:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 ai短剧变现训练营 版权所有</span>
+      <span>课程内容以实际开营通知为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"ai短剧变现训练营",
+  "url":"https://example.com/ai-short-drama-camp",
+  "description":"ai短剧变现训练营提供AI短剧选题脚本、生成式视频工具、竖屏剪辑与分发运营的训练课程，帮助创作者搭建可复制的短剧变现流程。",
+  "foundingDate":"2024-06-01",
+  "areaServed":"CN",
+  "sameAs":["https://example.com/ai-short-drama-camp"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"完全没有剪辑或拍摄基础，能跟上AI短剧变现训练营吗？","acceptedAnswer":{"@type":"Answer","text":"可以。课程按选题、脚本、生成、剪辑、分发的顺序推进，前两周不要求成品画面，零基础学员可以先在脚本环节建立自信。"}},
+    {"@type":"Question","name":"训练营需要提前准备哪些设备和软件？","acceptedAnswer":{"@type":"Answer","text":"一台能流畅运行浏览器与剪辑软件的电脑与一部手机即可，课程会提供工具清单与免费替代方案。"}},
+    {"@type":"Question","name":"营期结束后还能继续学习吗？","acceptedAnswer":{"@type":"Answer","text":"课程录播长期保留，结营后学员可继续参与校友社群的月度选题会与作品互评。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('navMain');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  // filter + search
+  var chips = document.querySelectorAll('.chip');
+  var modules = Array.prototype.slice.call(document.querySelectorAll('.module'));
+  var input = document.getElementById('modSearch');
+  var list = document.getElementById('moduleList');
+  var activeCat = 'all';
+  var emptyTip = document.createElement('p');
+  emptyTip.className = 'empty';
+  emptyTip.textContent = '没有找到匹配的课程模块，试试更换关键词，例如「脚本」或「投放」。';
+  emptyTip.hidden = true;
+  list.appendChild(emptyTip);
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    modules.forEach(function(m){
+      var catOk = (activeCat === 'all') || (m.dataset.cat === activeCat);
+      var text = (m.textContent + ' ' + (m.dataset.keywords || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = catOk && kwOk;
+      m.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyTip.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      activeCat = c.dataset.filter;
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+
+  // likes
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.like, 10) || 0;
+      var numB = btn.querySelector('b');
+      var liked = btn.classList.toggle('liked');
+      numB.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞这个模块，谢谢你的反馈' : '已取消点赞');
+    });
+    btn.setAttribute('aria-pressed','false');
+  });
+
+  // save
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '★ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏夹，稍后可在个人清单查看' : '已移出收藏夹');
+    });
+    btn.setAttribute('aria-pressed','false');
+  });
+
+  // toast
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // copy link
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制，可以发给你的创作搭档了');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('本页链接已复制，可以发给你的创作搭档了'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // back to top
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
